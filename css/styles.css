@@ -1,0 +1,410 @@
+/* =========================================
+   1. BASE LAYOUT & TYPOGRAPHY
+   ========================================= */
+   body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f9;
+    /* Extra padding to ensure content isn't hidden behind the fixed header */
+    padding-top: 180px; 
+}
+
+/* =========================================
+   2. STICKY HEADER
+   ========================================= */
+header {
+    background-color: #2c3e50;
+    color: white;
+    padding: 12px 15px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    box-sizing: border-box;
+}
+
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+h1 { margin: 0; font-size: 1.2rem; }
+.stats { font-size: 0.85rem; opacity: 0.9; }
+
+/* =========================================
+   3. CONTROLS & BUTTONS
+   ========================================= */
+.controls {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap; 
+    align-items: center;
+}
+
+/* Filter Group */
+.filter-group {
+    display: flex;
+    background: #34495e;
+    border-radius: 6px;
+    padding: 3px;
+    margin-right: 5px;
+}
+
+.filter-btn {
+    background: transparent;
+    color: #bdc3c7;
+    padding: 6px 12px;
+    font-size: 0.85rem;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    font-weight: 500;
+}
+.filter-btn.active { background: #ecf0f1; color: #2c3e50; font-weight: bold; }
+
+/* Search Input */
+input[type="text"] {
+    flex: 1;
+    min-width: 120px;
+    padding: 8px 10px;
+    border-radius: 5px;
+    border: none;
+    font-size: 15px;
+}
+
+/* Action Buttons */
+.action-btn {
+    padding: 8px 12px;
+    border-radius: 5px;
+    border: none;
+    background-color: #3498db;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+.action-btn:hover { background-color: #2980b9; }
+
+/* Color Variants for Buttons */
+.btn-orange { background-color: #e67e22; }
+.btn-orange:hover { background-color: #d35400; }
+
+.btn-purple { background-color: #9b59b6; }
+.btn-purple:hover { background-color: #8e44ad; }
+
+.btn-red { background-color: #e74c3c; }
+.btn-red:hover { background-color: #c0392b; }
+
+.btn-green { background-color: #27ae60; }
+.btn-green:hover { background-color: #219150; }
+
+.btn-gray { background-color: #95a5a6; color: white; }
+.btn-gray:hover { background-color: #7f8c8d; }
+
+/* =========================================
+   4. SHELF & SUPPLIER VIEWS
+   ========================================= */
+.shelf-section, .supplier-category {
+    margin: 20px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+.supplier-category { border-left: 5px solid #8e44ad; }
+
+.shelf-title, .supplier-title {
+    margin: 0;
+    padding: 12px 15px;
+    border-bottom: 1px solid #eee;
+    font-size: 1.1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.shelf-title { background: #f8f9fa; color: #2c3e50; }
+.supplier-title { background: #f4ecf7; color: #8e44ad; }
+
+/* =========================================
+   5. ITEM CARDS
+   ========================================= */
+.item-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+    border-bottom: 1px solid #eee;
+    flex-wrap: wrap;
+}
+.item-card:last-child { border-bottom: none; }
+
+.item-info {
+    flex: 1;
+    padding-right: 10px;
+    min-width: 50%;
+}
+
+.item-name {
+    font-size: 1rem;
+    font-weight: 500;
+    color: #2c3e50;
+    display: block;
+}
+
+/* Badges */
+.badge { display: inline-block; padding: 2px 6px; border-radius: 4px; font-size: 0.7rem; margin-top: 4px; margin-right: 5px; text-transform: uppercase; font-weight: bold; }
+.badge-layout { background: #ecf0f1; color: #7f8c8d; }
+.badge-match { background: #27ae60; color: white; }
+.badge-missing { background: #e74c3c; color: white; } 
+.badge-custom { background: #9b59b6; color: white; } /* Purple for custom items */
+
+/* Linked Supplier Text */
+.matched-text {
+    display: block;
+    font-size: 0.85rem;
+    color: #27ae60;
+    font-weight: 600;
+    margin-top: 4px;
+    background: #eafaf1;
+    padding: 2px 5px;
+    border-radius: 3px;
+    width: fit-content;
+}
+
+/* Previous Quantity Text (Historical) */
+.prev-qty {
+    font-size: 0.75rem;
+    color: #95a5a6;
+    margin-left: 5px;
+    font-weight: normal;
+}
+
+/* Expiration Date Input */
+.expiry-input {
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 3px 5px;
+    font-size: 0.75rem;
+    color: #555;
+    background: #fafafa;
+    margin-left: 8px;
+    width: 110px;
+    font-family: inherit;
+    cursor: pointer;
+}
+.expiry-input:focus { border-color: #3498db; outline: none; }
+
+/* =========================================
+   6. INTERACTIVE ELEMENTS (Inputs, Buttons)
+   ========================================= */
+/* Link Button (Shelf View) */
+.link-btn {
+    background: transparent;
+    border: 1px solid #bdc3c7;
+    color: #7f8c8d;
+    cursor: pointer;
+    font-size: 0.7rem;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-left: 8px;
+    transition: all 0.2s;
+}
+.link-btn:hover { background: #ecf0f1; color: #2c3e50; border-color: #95a5a6; }
+
+/* Map Button (Supplier View - Not Found) */
+.map-btn {
+    background: #3498db;
+    color: white;
+    border: none;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    cursor: pointer;
+    margin-left: 10px;
+}
+.map-btn:hover { background: #2980b9; }
+
+/* Quantity Controls */
+.qty-controls { display: flex; align-items: center; gap: 5px; }
+
+.qty-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ecf0f1;
+    color: #2c3e50;
+    border: none;
+    cursor: pointer;
+}
+.qty-btn:active { background: #bdc3c7; }
+
+.qty-input {
+    width: 45px;
+    text-align: center;
+    font-size: 1.1rem;
+    padding: 5px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+/* Reorder Arrows (Up/Down) */
+.reorder-controls {
+    display: none; /* Hidden by default */
+    flex-direction: column;
+    margin-right: 10px;
+}
+.reorder-btn {
+    background: none;
+    border: none;
+    color: #bdc3c7;
+    cursor: pointer;
+    font-size: 0.8rem;
+    padding: 0;
+    line-height: 1;
+}
+.reorder-btn:hover { color: #3498db; }
+/* Only show when a parent class is active (toggled by JS) */
+.reorder-mode .reorder-controls { display: flex; }
+
+/* =========================================
+   7. SUPPLIER LINKS LIST (The breakdown view)
+   ========================================= */
+.supplier-links-container {
+    margin-top: 10px;
+    background: #fdfefe;
+    border: 1px solid #ecf0f1;
+    border-radius: 4px;
+    padding: 6px 10px;
+    width: 100%;
+}
+.supplier-link-header {
+    font-size: 0.75rem;
+    color: #95a5a6;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+    font-weight: bold;
+}
+.supplier-link-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    padding: 6px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+.supplier-link-row:last-child { border-bottom: none; }
+
+.link-edit-btn {
+    background: #fff;
+    border: 1px solid #bdc3c7;
+    color: #7f8c8d;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 0.7rem;
+    padding: 2px 8px;
+    margin-left: 10px;
+}
+.link-edit-btn:hover { border-color: #3498db; color: #3498db; }
+
+/* =========================================
+   8. MODALS & POPUPS
+   ========================================= */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+}
+.modal.active { display: flex; }
+
+.modal-content {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 600px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    max-height: 85vh;
+}
+
+.modal-actions {
+    margin-top: 15px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+textarea { width: 100%; margin-top: 10px; padding: 10px; font-size: 14px; box-sizing: border-box; }
+
+/* Link Search Results */
+.link-result-item { padding: 10px; border-bottom: 1px solid #eee; cursor: pointer; }
+.link-result-item:hover { background: #f0f8ff; }
+.link-result-cat { font-size: 0.75rem; color: #999; text-transform: uppercase; }
+.link-result-name { font-size: 0.95rem; font-weight: 500; color: #333; }
+
+/* Add Item Form */
+.form-group { margin-bottom: 15px; }
+.form-group label { display: block; font-size: 0.85rem; margin-bottom: 5px; color: #555; font-weight: bold; }
+.form-group input, .form-group select { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; }
+
+/* Sanity Check Styles */
+.sanity-section { margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid #eee; }
+.sanity-section h4 { margin: 0 0 10px 0; color: #e74c3c; font-size: 1rem; }
+.sanity-item { background: #fff5f5; border: 1px solid #ffdcdc; padding: 10px; margin-bottom: 8px; border-radius: 4px; font-size: 0.9rem; color: #c0392b; }
+.sanity-item strong { color: #333; }
+
+/* =========================================
+   9. HISTORY LOG
+   ========================================= */
+.history-item {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    overflow: hidden;
+}
+.history-header {
+    background: #f8f9fa;
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: #7f8c8d;
+    border-bottom: 1px solid #eee;
+}
+.history-body { padding: 10px; }
+.history-summary { font-weight: bold; color: #2c3e50; font-size: 0.95rem; margin-bottom: 5px; }
+
+.history-log {
+    font-family: monospace;
+    font-size: 0.8rem;
+    background: #2c3e50;
+    color: #ecf0f1;
+    padding: 10px;
+    border-radius: 4px;
+    max-height: 150px;
+    overflow-y: auto;
+    display: none;
+    margin-top: 10px;
+}
+.history-log.open { display: block; }
+.log-line { border-bottom: 1px solid #34495e; padding: 2px 0; }
+.toggle-log-btn { font-size: 0.8rem; color: #3498db; cursor: pointer; margin-top: 5px; display: inline-block; text-decoration: underline; }
